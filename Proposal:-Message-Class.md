@@ -74,6 +74,6 @@ Which is initially decoded to:
   1. 40000000
   2. 20000
 
-The idea of the version is that the user can be made responsible to know what the values mean and more importantly their min/max/precision. By passing the same min/max/precision to the `get()` method as the `push()` method they are probably decoded to the right type and original value.
+The idea of the version is that the user can be made responsible to know what the values mean and more importantly their min/max/precision. By passing the same min/max/precision to the `get()` method as the `push()` method they get the original value without needing to store this meta data in the message itself.
 
 > In Arduino the class has an overload method for each type. In other languages we will need functions like `pushFloat()` and `getFloat()`.
