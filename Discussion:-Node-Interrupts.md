@@ -42,9 +42,25 @@ void onTemperatureAlert() {
 
 # Proposal B
 
-As A, but for the `loop()`:
+This variant removes the need to set callbacks with the above `on*()` methods. But the `loop()` code is a lot more extensive. It basically does what the above `node.loop()` did for you.
 
 ```c
+#include <TheThingsNode.h>
+
+TheThingsNode node;
+
+void setup() {
+
+	// must be called before calling any other node method
+	node.setup();
+
+	node.setInterval(true, 60000);
+	node.setTemperatureAlert(true, 0, 30, 55);
+}
+
+// runs constantly unless device sleeps, which is the last thing that node.loop() does
+// device can sleep for max of 8s but only when total sleeps is 60s (set via setInterval) will node.loop() run the onInterval callback
+// device will also wake up on interrupt changes, which node.loop() will detect and call on* methods
 void loop() {
 
 	// must be called first thing for it to figure out why loop() ran
@@ -62,5 +78,13 @@ void loop() {
 
 	// must be called last thing in loop() to reset flags and put the node to sleep
 	node.sleep();
+}
+
+void interval() {
+	// do something that needs to be done on an interval
+}
+
+void onTemperatureAlert() {
+	// do something on temperature alert
 }
 ```
